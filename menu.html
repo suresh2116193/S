@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Menu - South Indian Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page second-page">
+  <div class="floating-gems" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="banana-leaf-banner">
+        <h1>Choose Your Favorite Dishes</h1>
+      </div>
+      <p class="hero-subtitle" id="welcomeCustomer">Welcome! Select from breakfast, lunch, and dinner branches.</p>
+    </header>
+
+    <div class="menu-layout">
+      <section class="menu-section" id="menuSection">
+        <h2>Menu Branches</h2>
+        <p>Touch any food picture to add it into your cart.</p>
+        <div id="menuContainer" class="menu-container"></div>
+      </section>
+
+      <section class="cart-section" id="cartSection">
+        <h2>Your Cart</h2>
+        <ul id="cartItems" class="cart-items"></ul>
+        <div class="cart-total">
+          <span>Total Amount</span>
+          <strong id="cartTotal">Rs 0</strong>
+        </div>
+      </section>
+    </div>
+    <div class="floating-payment-actions">
+      <button id="payOnlineBtn" class="pay-online-btn" type="button">Pay Online</button>
+      <button id="codBtn" class="cod-btn" type="button">Cash on Delivery</button>
+    </div>
+  </main>
+  <script src="menu.js"></script>
+</body>
+</html>

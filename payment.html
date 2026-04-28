@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Payment - South Indian Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="payment-page">
+  <section class="card">
+    <h1>Pay Online</h1>
+    <p>Scan this QR in Google Pay. Amount is auto-filled from selected food items.</p>
+    <h2 id="amountText">Total: Rs 0</h2>
+    <img id="qrImage" class="qr-image" alt="UPI payment QR code">
+    <p><a id="upiLink" href="#">Open UPI App Directly</a></p>
+    <div class="cta-row">
+      <button id="paidBtn" class="primary-btn" type="button">I Have Paid</button>
+      <button id="backBtn" class="secondary-btn" type="button">Back to Menu</button>
+    </div>
+    <p id="paymentStatus"></p>
+  </section>
+  <script>
+    const ORDER_STATE_KEY = "southIndianOrderState";
+    const FORMSPREE_URL = "https://formspree.io/f/mwvajywz";
+
+    function getState() {
+      const raw = sessionStorage.getItem(ORDER_STATE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function encodeQuery(value) {
+      return encodeURIComponent(String(value));
+    }
+
+    function buildUpiUri(state) {
+      const amount = Number(state.totalAmount || 0).toFixed(2);
+      const pa = state.upi?.upiId || "owner@upi";
+      const pn = state.upi?.merchantName || "South Indian Food";
+      const note = `FoodOrder-${Date.now()}`;
+      return `upi://pay?pa=${encodeQuery(pa)}&pn=${encodeQuery(pn)}&am=${encodeQuery(amount)}&cu=INR&tn=${encodeQuery(note)}`;
+    }
+
+    async function submitOnlineOrder(state) {
+      const payload = {
+        ...state,
+        paymentMode: "online",
+        paymentConfirmedAt: new Date().toISOString()
+      };
+      await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function initPaymentPage() {
+      const state = getState();
+      const amountText = document.getElementById("amountText");
+      const qrImage = document.getElementById("qrImage");
+      const upiLink = document.getElementById("upiLink");
+      const status = document.getElementById("paymentStatus");
+
+      if (!state || !state.totalAmount || state.totalAmount <= 0) {
+        amountText.textContent = "No order found. Please add items from main page.";
+        qrImage.removeAttribute("src");
+        upiLink.textContent = "Go to Main Page";
+        upiLink.href = "index.html";
+        return;
+      }
+
+      const upiUri = buildUpiUri(state);
+      amountText.textContent = `Total: Rs ${state.totalAmount}`;
+      upiLink.href = upiUri;
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=350x350&data=${encodeURIComponent(upiUri)}`;
+
+      document.getElementById("paidBtn").addEventListener("click", async () => {
+        status.textContent = "Submitting payment confirmation...";
+        try {
+          await submitOnlineOrder(state);
+          status.textContent = "Payment confirmed. Redirecting...";
+          window.location.href = "success.html?mode=online";
+        } catch (err) {
+          status.textContent = "Could not confirm right now. Please try again.";
+        }
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "menu.html";
+      });
+    }
+
+    initPaymentPage();
+  </script>
+</body>
+</html>

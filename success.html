@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Placed - South Indian Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="success-page">
+  <div id="colorPaperPop" class="color-paper-pop" aria-hidden="true"></div>
+  <section class="card">
+    <h1>Your Order Has Been Placed</h1>
+    <p id="welcomeText"></p>
+    <p id="modeText"></p>
+    <div class="welcome-slide" id="welcomeSlide">
+      <img src="assets/images/thankyou-hands.png" alt="Welcome hands" class="welcome-hands" loading="lazy">
+      <p class="thankyou-text">Thank You</p>
+    </div>
+    <div class="popup" id="orderPopup">
+      Thank you for ordering delicious food.
+    </div>
+    <div class="cta-row">
+      <button class="primary-btn" id="newOrderBtn" type="button">Place New Order</button>
+      <button class="secondary-btn" id="homeBtn" type="button">Go Home</button>
+    </div>
+  </section>
+  <script>
+    const query = new URLSearchParams(window.location.search);
+    const mode = query.get("mode");
+    const modeText = document.getElementById("modeText");
+    const welcomeText = document.getElementById("welcomeText");
+    const popup = document.getElementById("orderPopup");
+    const welcomeSlide = document.getElementById("welcomeSlide");
+    const colorPaperPop = document.getElementById("colorPaperPop");
+    const stateRaw = sessionStorage.getItem("southIndianOrderState");
+    const state = stateRaw ? JSON.parse(stateRaw) : null;
+    const username = state?.customer?.username || "Customer";
+    welcomeText.textContent = `Welcome ${username}!`;
+
+    if (mode === "online") {
+      modeText.textContent = "Payment mode: Online Payment";
+    } else if (mode === "cod") {
+      modeText.textContent = "Payment mode: Cash on Delivery";
+    } else {
+      modeText.textContent = "Order mode information unavailable.";
+    }
+
+    function showColorPapers() {
+      const colors = ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff8fab", "#b388ff"];
+      const totalPapers = 38;
+      colorPaperPop.innerHTML = "";
+      colorPaperPop.classList.add("show");
+
+      for (let i = 0; i < totalPapers; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "paper-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        colorPaperPop.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        colorPaperPop.classList.remove("show");
+        colorPaperPop.innerHTML = "";
+      }, 3200);
+    }
+
+    // Show greeting animation and popup after order reaches this page.
+    setTimeout(() => {
+      welcomeSlide.classList.add("show");
+      popup.classList.add("show");
+      showColorPapers();
+    }, 500);
+
+    document.getElementById("newOrderBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("southIndianOrderState");
+      window.location.href = "index.html";
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

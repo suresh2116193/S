@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>South Indian Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page first-page">
+  <div class="floating-gems" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="banana-leaf-banner">
+        <h1>Welcome to South Indian Food</h1>
+      </div>
+      <p class="hero-subtitle">Taste tradition with an attractive, festive ordering experience.</p>
+    </header>
+
+    <section class="form-section">
+      <h2>Enter Your Details</h2>
+      <form id="userForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="Only alphabets" required>
+          <small class="error" id="usernameError"></small>
+        </div>
+        <div class="field">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="House, street, city" required></textarea>
+          <small class="error" id="addressError"></small>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="10 digit number" required>
+          <small class="error" id="phoneError"></small>
+        </div>
+        <div class="field">
+          <label for="email">Mail ID</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required>
+          <small class="error" id="emailError"></small>
+        </div>
+        <button id="submitBtn" type="submit" class="submit-btn" disabled>Continue to Food Menu</button>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
